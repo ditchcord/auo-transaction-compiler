@@ -41,7 +41,7 @@ class Dicts:
                               'OTHER CONCERT EXPENSES' : ['haul', 'gas', 'ratchet', 'stream', 'video', 'record',
                                                           'lighting', 'flowers', 'audio', 'ab tech', 'ab tech', 'advert', 'poster', 
                                                           'poster', 'chalk', 'preparation', 'performance', 'raffle', 'concert',
-                                                          'equipment'],
+                                                          'equipment', 'sound engineering'],
                                                           # 2x poster, ab tech intentional
                                                           # haul = uhaul/u-haul
                             

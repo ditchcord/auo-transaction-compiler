@@ -179,9 +179,9 @@ def keepOnlyWantedFY(agencyTransactions: list[Transaction], giftTransactions: li
         elif bool(re.fullmatch(r'\d{2}', fiscalYear)): # only 2 digits eg. '25'
             fiscalYear = 2000 + int(fiscalYear)
             for transactions in agencyTransactions, giftTransactions:
-                # fiscal year starts the PREVIOUS August 13th
-                purgeUntilDate = datetime(fiscalYear-1, 8, 13)
-                purgeAfterDate = datetime(fiscalYear, 8, 12)
+                # fiscal year starts the PREVIOUS YEAR July 24th
+                purgeUntilDate = datetime(fiscalYear-1, 7, 24)
+                purgeAfterDate = datetime(fiscalYear, 7, 23)
 
                 # purge transactions before specified fiscal year
                 while len(transactions) != 0 and transactions[0].date < purgeUntilDate:
