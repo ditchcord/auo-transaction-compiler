@@ -24,10 +24,11 @@ class Dicts:
                               'CONDUCTOR HONORARIUM' : ['music director', 'direct', 'directing', 'fee for services', 'klefstad',
                                                         'provided to auo', 'to jeffrey'],
 
-                              'EQUIPMENT' : ['tape', 'mutes', 'mutes', 'strings', 'replacement', 'bass', 'bass', 'domain', 
+                              'EQUIPMENT' : ['tape', 'mutes', 'mutes', 'strings', 'replacement', 'bass ', 'bass ', 'domain', 
                                              'website', 'ssl', 'cabinet', 'kiltie', 'repair', 'flute', 'english horn', 'supplies', 
                                              'instrument', 'masks', 'renew', 'storage', 'box', 'maintenance', 'closet'],
                                              # 2x mutes, bass intentional
+                                             # 'bass ' = not bassist
 
                               'MUSIC' : ['theodore', 'lucks', 'lucks', 'knoxville', 'rent', 'purchased music', 'purchased music', 
                                          'renting music', 'music sheets', 'music sheets', 'music pieces', 'music pieces', 
