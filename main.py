@@ -220,7 +220,6 @@ def exportFile(transactions: list[Transaction], filename: str, folderPath: str, 
                          transaction.balance.inDollars])
         headings = ['Date','Category','Item Name','Amount','Remaining Balance']
 
-    print(data)
     # insert headings
     data.insert(0,headings)
     
