@@ -219,12 +219,13 @@ def exportFile(transactions: list[Transaction], filename: str, folderPath: str, 
                          transaction.amount.inDollars,
                          transaction.balance.inDollars])
         headings = ['Date','Category','Item Name','Amount','Remaining Balance']
-    
+
+    print(data)
     # insert headings
     data.insert(0,headings)
     
     # create file and write csv data
-    with open(f'{folderPath}/{filename}', 'w', encoding='utf-8') as file:
+    with open(f'{folderPath}/{filename}', 'w', encoding='utf-8', newline='') as file:
         csvWriter = csv.writer(file,delimiter=',')
         csvWriter.writerows(data)
 
@@ -264,7 +265,7 @@ def main():
         removeExceptions(transactions) # delete immediate transaction pairs that are equivalent and opposite to each other
         appendBalances(transactions)
     
-    # discard everything from previous years? user prompted y/n
+    # discard everything from previous years? user prompted
     keepOnlyWantedFY(agencyTransactions, giftTransactions)
 
     # export full accounting records
