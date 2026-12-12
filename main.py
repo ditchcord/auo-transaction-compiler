@@ -197,7 +197,7 @@ def keepOnlyWantedFY(agencyTransactions: list[Transaction], giftTransactions: li
 
 # creates /private/[dateTimeNow] folder and returns folder path
 def createFolderInPrivate() -> str:
-    dateTimeNow = datetime.today().strftime('%Y-%m-%d %H:%M:%S')
+    dateTimeNow = datetime.today().strftime('%Y-%m-%d_%H-%M-%S')
     path = f'private/{dateTimeNow}'
     os.makedirs(path)
     return path
@@ -224,7 +224,7 @@ def exportFile(transactions: list[Transaction], filename: str, folderPath: str, 
     data.insert(0,headings)
     
     # create file and write csv data
-    with open(f'{folderPath}/{filename}', 'w') as file:
+    with open(f'{folderPath}/{filename}', 'w', encoding='utf-8') as file:
         csvWriter = csv.writer(file,delimiter=',')
         csvWriter.writerows(data)
 
@@ -237,12 +237,17 @@ def exportCategoryRecords(accountName: str, transactions: list[Transaction], pat
             categories[transaction.category].append(transaction)
     
     for category in categories:
-        exportFile(categories[category], f'{accountName}[{category}].csv', path, categoryRecord=True)
+        exportFile(categories[category], f'{accountName}[{category}].txt', path, categoryRecord=True)
 
 def main():
+    # change working directory to location of script
+    abspath = os.path.abspath(__file__)
+    dname = os.path.dirname(abspath)
+    os.chdir(dname)
+    
     # parse the .csv from TartanConnect
     csvFilename = getFilename()
-    with open(csvFilename) as file:
+    with open(csvFilename, encoding='utf-8') as file:
         allTransactionData: list[list] = list(csv.reader(file))
 
     # create a list of Transaction objects using each row of the csv
@@ -264,8 +269,8 @@ def main():
 
     # export full accounting records
     path = createFolderInPrivate() # folder inside private folder to keep gitignored
-    exportFile(agencyTransactions, 'agency.csv', path)
-    exportFile(giftTransactions, 'gift.csv', path)
+    exportFile(agencyTransactions, 'agency.txt', path)
+    exportFile(giftTransactions, 'gift.txt', path)
 
     # export category records
     exportCategoryRecords('agency', agencyTransactions, path)
