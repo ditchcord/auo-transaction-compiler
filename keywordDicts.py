@@ -13,12 +13,12 @@ class Dicts:
     
     categoryToKeywordsDict = { 
                               # NOTE: category only added once TWO (2) keywords from a single category are detected in an item name
-                              'GUEST SERVICES' : ['journal', 'import', 'guest musician', 'taylor', 'taylor', 'bassist', 'bassist',
-                                                  'coach', 'coach', 'musician', 'guest speaker', 'guest speaker', 'speaking', 
+                              'GUEST SERVICES' : ['journal', 'import', 'taylor', 'taylor', 'bassist', 'bassist',
+                                                  'coach', 'coach', 'musician', 'guest', 'guest', 'speaking', 
                                                   'speaking', 'presentation', 'presentation', 'musical services', 
                                                   'musical services', 'musical performance', 'musical performance', 'oracle', 
                                                   'oracle', 'tarantino', 'tarantino', 'guest services', 'guest services'],
-                                                  # 2x coach, oracle, taylor, speaking, guest speaker, musical services, ...
+                                                  # 2x coach, oracle, taylor, speaking, guest, musical services, ...
                                                   # ... tarantino, guest services, musical performance, bassist intentional
 
                               'CONDUCTOR HONORARIUM' : ['music director', 'direct', 'directing', 'fee for services', 'klefstad',
@@ -54,14 +54,15 @@ class Dicts:
                             
                               'SOCIAL' : ['social', 'pizza', 'shirts', 'shirts', 'hoodies', 'tickets', 'paint', 'paint', 
                                           'custom', 'tote', 'stickers', 'bagles', 'bagels', 'karoke', 'coffee', 'members', 
-                                          'fresh prints', 'breakfast', 'order', 'icebreaker', 'refund of sales tax'], 
+                                          'fresh prints', 'breakfast', 'order', 'icebreaker', 'refund of sales tax', 'candy',
+                                          'the fair'], 
                                           # 2x shirts, paint intentional
                                           # bagel misspelled, karaoke misspelled           
                         
                               'REVENUE' : ['ja5', 'giving', 'donat', 'admin fee', 'allocation', 'surplus', 'fundrais', 'jfc',
-                                           'whipped cream', 'sales tax', 'calculation', 'mandatory benefits', 'dues', 
+                                           ' cream', 'sales tax', 'calculation', 'mandatory benefits', 'dues', 
                                            'contributions'],
-                                           # donat = donate/donation, funrais = fundraiser/fundraising
+                                           # donat = donate/donation, funrais = fundraiser/fundraising, ' cream' = shaving/whipped
                              }
     
     TCCategoryToCategoryDict = {
